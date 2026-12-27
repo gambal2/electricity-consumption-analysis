@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 272" font-family="'Bricolage Grotesque','Avenir Next','Segoe UI',sans-serif" font-weight="700">
+<defs>
+<linearGradient id="lg-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fc4bd"/><stop offset=".5" stop-color="#f6ebcd"/><stop offset="1" stop-color="#dcc48d"/></linearGradient>
+<linearGradient id="lg-bolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48747a"/><stop offset="1" stop-color="#0a1115"/></linearGradient>
+<path id="lg-top" d="M37 136a99 99 0 0 1 198 0"/><path id="lg-bot" d="M20.500 136a115.500 115.500 0 0 0 231 0"/>
+</defs>
+<circle cx="136" cy="136" r="135" fill="#10191d"/><circle cx="136" cy="136" r="134" fill="none" stroke="#48747a" stroke-width="2"/>
+<circle cx="136" cy="136" r="86" fill="url(#lg-ring)"/><circle cx="136" cy="136" r="74" fill="#fff"/>
+<text font-size="25" letter-spacing="3" fill="#8fc4bd" text-anchor="middle"><textPath href="#lg-top" startOffset="50%">ELECTRICITY</textPath></text>
+<text font-size="23" letter-spacing="1.500" fill="#dcc48d" text-anchor="middle"><textPath href="#lg-bot" startOffset="50%">CONSUMPTION</textPath></text>
+<g fill="none" stroke="#0a1115" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M112 186l17-84h14l17 84M118 158l38-22M154 158l-38-22M122 136h28M100 118h72M108 102h56M100 118l28-16M172 118l-28-16M129 102l7-14 7 14M112 186l44-28M160 186l-44-28"/>
+<path d="M100 118v9M172 118v9"/></g>
+<path d="M92 128l-13 22h10l-5 18 17-24h-10l6-16zM186 128l-13 22h10l-5 18 17-24h-10l6-16z" fill="url(#lg-bolt)"/>
+<path d="M98 190h76" stroke="#48747a" stroke-width="4" stroke-linecap="round"/>
+</svg>

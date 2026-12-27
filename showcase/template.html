@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electricity Consumption Analysis | Alexis Gamboa</title>
+<meta name="description" content="A Python project that turns 52,416 electricity readings from three power zones into a clear picture of when power is used.">
+<meta name="theme-color" content="#030506">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2310191d'/%3E%3Cpath d='M23 5L10 23h8l-2 12 14-19h-9z' fill='%23dcc48d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Caveat:wght@600&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;600;700&display=swap">
+<style>{{css}}</style><script>document.documentElement.classList.add("js")</script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><a class="brand" href="#top"><img src="{{photo}}" alt="" width="44" height="44"><span>Alexis <b>Gamboa</b></span></a>
+<nav aria-label="Page sections"><ul>{{nav}}</ul><details class="menu"><summary>Menu</summary><ul>{{nav}}</ul></details></nav></div><div class="prog" id="prog"></div></header>
+<main id="main">
+
+<section class="hero" id="top"><div class="aura" aria-hidden="true"><i></i><i></i><i></i></div><div class="wrap hero-grid">
+<div>{{logo}}
+<h1>Electricity <span class="flow">Consumption</span> Analysis</h1>
+<p class="lede">Three power zones, one reading every 10 minutes, almost a full year. I used pandas, matplotlib and seaborn to find out when electricity gets used.</p>
+<ul class="tags" aria-label="Tools used"><li><img src="{{python}}" alt="">Python</li><li><svg viewBox="250 50 725 1100" aria-hidden="true"><path fill="#fff" d="M250 325h125v825h-125zM450 100h125v250h-125zM450 625h125v250h-125zM650 300h125v250h-125zM650 825h125v250h-125zM850 50h125v825h-125z"/><path fill="#fac02e" d="M450 425h125v125h-125z"/><path fill="#ff4181" d="M650 625h125v125h-125z"/></svg>pandas</li><li><svg viewBox="0 0 24 24" fill="none" stroke="#8fc4bd" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7" stroke="#dcc48d"/></svg>matplotlib</li><li><img src="{{seaborn}}" alt="">seaborn</li></ul>
+<div class="cta"><a class="btn pri" href="#objective-1">See how I solved it</a><a class="btn sec" href="electricity_dashboard.html">Open the dashboard</a><a class="btn sec" href="Electricity_Consumption_Analysis.ipynb" download>Download notebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg></a><a class="btn sec" href="https://maven-datasets.s3.amazonaws.com/Morocco+Electricity+Consumption/Electricity+Consumption.zip">Download dataset <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg></a></div></div>
+<div><canvas id="city" role="img" aria-label="Animated city with three districts, one per power zone. Windows light up and go dark through the day in proportion to each zone's average consumption. The city is brightest at 8 PM and darkest at about 6 AM."></canvas>
+<div class="clock"><button class="round" id="pp" type="button"></button><output id="clock" for="hour"></output><input type="range" id="hour" min="0" max="23" step="1" aria-label="Hour of day"></div>
+<ul class="loads"><li><b id="l0"></b><i class="dot" style="background:#f3d68f"></i>Zone 1</li><li><b id="l1"></b><i class="dot" style="background:#9be0d4"></i>Zone 2</li><li><b id="l2"></b><i class="dot" style="background:#cdbcf8"></i>Zone 3</li><li><b id="l3"></b>All zones (kWh)</li></ul>
+<p class="note">An average day in 2017. Each lit window stands for 250 kWh per 10-minute reading, so the city brightens as real use goes up.</p></div>
+</div></section>
+
+{{wire}}
+<section class="brief" id="brief"><div class="wrap"><h2 class="rv">The project brief</h2><div style="margin-top:clamp(28px,4vw,52px)">
+<div class="srow rv"><div class="sh"><span class="ic" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="29" cy="29" r="17" fill="none" stroke="#0a1115" stroke-width="5"/><path d="M42 42l15 15" stroke="#0a1115" stroke-width="9" stroke-linecap="round"/></svg></span><h3><small>The</small> Situation</h3></div><div class="sb"><p>You’ve just been hired as a <b>Demand Analyst</b> for Morocco’s National Power Co.</p></div></div>
+<div class="srow rv"><div class="sh"><span class="ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M14 52l4-15L43 9l11 10-25 28z" fill="#0a1115"/><path d="M46 5.500l3-3c1.500-1.500 3.500-1.500 5 0l6 5.500c1.500 1.500 1.500 3.500 0 5l-3 3z" fill="#0a1115"/><path d="M18.500 47.500l2-7 5 4.500z" fill="#8fc4bd"/></svg></span><h3><small>The</small> Assignment</h3></div><div class="sb"><p>Morocco’s National Power Co. is assessing plans for upgrading its infrastructure.</p><p><b>You’ve been asked to analyze seasonality in electricity consumption, to help identify peak load periods across hours of the day and days of week to help make investments to prevent outages during these times.</b></p></div></div>
+<div class="srow rv"><div class="sh"><span class="ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="ck" pathLength="1" d="M15 33l13 14L57 12" fill="none" stroke="#0a1115" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3><small>The</small> Objectives</h3></div><div class="sb"><ol class="goals"><li><a href="#objective-1"><span>1</span>Prepare the data for analysis</a></li><li><a href="#objective-2"><span>2</span>Prepare data and visualize seasonal patterns with a line chart</a></li><li><a href="#objective-3"><span>3</span>Pivot the data by date parts to visualize seasonality with a heatmap</a></li></ol></div></div>
+</div></div></section>
+
+<section class="data" id="dataset"><div class="wrap"><div class="data-top"><div class="rv"><h2>About the dataset</h2>
+<p class="lede"><b>Morocco Electricity Consumption.</b> Electricity consumption in Morocco measured at 10 minute intervals across 3 zones, including environmental factors such as temperature, humidity, and wind speed.</p></div>
+<ul class="facts rv">{{facts}}</ul></div>
+<div class="stage rv"><div class="bar-top"><div class="chips" id="rowpick" role="group" aria-label="Rows shown"><button class="chip" type="button" aria-pressed="true">First 6 rows</button><button class="chip" type="button" aria-pressed="false">Last 6 rows</button></div><p class="read"><i class="dot" style="background:var(--gold)"></i>Columns used in this analysis</p></div>
+<div class="peek" tabindex="0" role="region" aria-label="Preview of powerconsumption.csv, scrolls sideways">{{preview}}</div></div>
+<div class="guide"><div class="rv"><h3>Used in this analysis</h3><ul class="cols">{{colsused}}</ul></div><div class="rv"><h3>Also in the file</h3><ul class="cols">{{colsother}}</ul></div></div>
+<p class="note">Descriptions come from the data dictionary. Ranges are the lowest and highest readings, and each line traces the monthly average from January to December on its own scale.</p></div></section>
+
+<section class="o1" id="objective-1"><div class="wrap"><div class="rv"><p class="goal">Objective 1: Prepare the data for analysis</p><h2>Four columns in, seven ready to analyze</h2>
+<p class="lede">I kept the timestamp and the three zones, then added a total, a day of week and an hour. Pick a reading to see what those new columns hold.</p></div>
+<div class="stage go"><div class="chips" id="samples" role="group" aria-label="Pick a reading">{{samples}}</div>
+<div class="row1"><div><p class="mono stamp" id="stamp"></p><svg class="split" viewBox="0 0 300 56" preserveAspectRatio="none" fill="none" stroke="#c5b2f2" stroke-width="2" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M150 0v16c0 16-75 8-75 40M150 0v16c0 16 75 8 75 40"/></svg><div class="parts"><div><b id="dow"></b><span class="mono">day_of_week</span><small id="downame"></small></div><div><b id="hh"></b><span class="mono">hour</span><small id="hhname"></small></div></div></div>
+<div>{{zonebars}}<div class="sum"><p><span class="mono">total_consumption</span><b id="sv"></b></p><div aria-hidden="true"><i id="sb0" style="background:var(--z1)"></i><i id="sb1" style="background:var(--z2)"></i><i id="sb2" style="background:var(--z3)"></i></div></div></div></div></div>
+<div class="tasks">{{tasks1}}</div></div></section>
+
+{{wire}}
+<section class="o2" id="objective-2"><div class="wrap"><div class="rv"><p class="goal">Objective 2: Visualize consumption over time</p><h2>January keeps the same daily rhythm</h2>
+<p class="lede">Every day has a low overnight, a daytime plateau and a sharp evening peak. Zone 1 uses the most, about 46% of the month’s total. The quietest hour is 7 AM on New Year’s Day.</p></div>
+<div class="stage go"><div class="bar-top"><div class="chips" id="janzones" role="group" aria-label="Zones shown">{{zonechips}}</div><p class="read" id="janread" aria-live="polite"></p></div>
+<svg class="chart" id="january" height="380" tabindex="0" role="img" aria-label="Stacked chart of hourly power consumption by zone in January 2017. Use the arrow keys to move by hour or day."></svg>
+<p class="note">Average kWh per 10-minute reading, by hour. Move across the chart to read any hour.</p></div>
+<div class="tasks">{{tasks2}}</div></div></section>
+
+<section class="o3" id="objective-3"><div class="wrap"><div class="rv"><p class="goal">Objective 3: Visualize consumption seasonality</p><h2>Evenings run bright and Sunday mornings stay dark</h2>
+<p class="lede">Each cell averages every reading for that day and hour across 2017. Brighter means more electricity.</p></div>
+<div class="stage go"><div class="bar-top"><div class="chips" id="heatmode" role="group" aria-label="Row labels"><button class="chip" type="button" aria-pressed="true">Day names</button><button class="chip" type="button" aria-pressed="false">Integers</button></div><p class="read" id="heatread" aria-live="polite"></p><p class="ramp">45K<i aria-hidden="true"></i>100K</p></div>
+<svg class="chart" id="heat" height="310" tabindex="0" role="img" aria-label="Heatmap of average total consumption by day of week and hour of day. Use the arrow keys to move between cells."></svg></div>
+<div class="tasks">{{tasks3}}</div></div></section>
+
+<section class="dash" id="dashboard"><div class="wrap dash-grid"><div class="rv"><h2>Explore it yourself</h2><p class="lede">I also built an interactive dashboard. Filter by month and zone, and every number and chart updates to match. It comes as a single HTML file and as a Python (Dash) app with the same charts.</p><p class="hand">Try July with only Zone 3</p><div class="cta"><a class="btn pri" href="electricity_dashboard.html">Open the dashboard</a><a class="btn sec" href="electricity_dashboard.py" download>Python version <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg></a></div></div>
+<a class="shot rv" href="electricity_dashboard.html"><img src="{{dashboard}}" width="1300" height="960" loading="lazy" alt="Electricity dashboard with filters, five summary numbers, a stacked chart of 2017 and a heatmap by day and hour"></a></div></section>
+
+<section class="answer" id="answer"><div class="wrap"><p class="goal rv" style="margin-inline:auto">Final project question</p><h2 class="rv">What was the average total electricity consumption on Monday at 1AM?</h2>
+<p class="big go"><span class="flow">61,755</span><svg viewBox="0 0 600 220" preserveAspectRatio="none" fill="none" stroke="#dcc48d" stroke-width="3.500" stroke-linecap="round" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M330 12C120 0 10 50 12 114c3 70 150 96 310 92 170-4 268-46 264-104C582 40 440 8 250 20"/></svg></p>
+<p class="lede">kWh per 10-minute reading, averaged over the 312 readings taken between 1:00 and 1:50 AM on the year’s 52 Mondays. Rounded from 61,755.42.</p>
+<div class="stage rv" style="margin-top:44px"><h3>An average Monday, hour by hour</h3><svg class="chart" id="monday" height="230" style="margin-top:14px" role="img" aria-label="Column chart of average consumption for each hour on Mondays, with 1 AM highlighted at 61,755 kWh."></svg></div>
+<div class="how rv">{{answer}}</div></div></section>
+</main>
+<footer><div class="wrap"><span class="brand"><img class="me" src="{{photo}}" width="88" height="88" alt=""><span>Alexis <b>Gamboa</b></span></span><span>Data Analytics · Data Modelling · Business Intelligence</span><div class="cta"><a class="btn sec" href="https://www.linkedin.com/in/alexis-674303158/" target="_blank" rel="noopener"><svg class="out-i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.3 8.9h3.700V21H3.3zM5.150 3a2.150 2.150 0 1 1 0 4.3 2.150 2.150 0 0 1 0-4.3zM9.3 8.9h3.5v1.650h.05c.5-.92 1.700-1.9 3.480-1.9 3.720 0 4.4 2.450 4.4 5.630V21h-3.670v-5.950c0-1.420-.03-3.250-1.980-3.250-1.980 0-2.280 1.550-2.280 3.150V21H9.3z"/></svg>LinkedIn<span class="sr">(opens in a new tab)</span></a></div></div></footer>
+<script type="application/json" id="data">{{data}}</script><script>{{js}}</script>
+</body></html>
